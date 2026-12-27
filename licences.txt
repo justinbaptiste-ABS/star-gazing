@@ -1,4 +1,14 @@
-Star positions: d3-celestial
+Star names: IAU Catalog of Star Names, International Astronomical Union Working Group on
+Star Names (Creative Commons Attribution). "Alpha Centauri" is used in place of the official
+"Rigil Kentaurus".
+
+Asteroid orbits: NASA/JPL Small-Body Database.
+
+Nebula, cluster and galaxy positions were checked against, and in a few cases taken from,
+OpenNGC by Mattia Verga (CC BY-SA 4.0).
+
+----
+Stars, constellation figures and Messier objects: d3-celestial (names and positions adapted)
 
 Copyright (c) 2015, Olaf Frohn
 All rights reserved.

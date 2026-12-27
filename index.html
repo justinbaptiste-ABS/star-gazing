@@ -12,8 +12,8 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.png" />
     <link rel="apple-touch-icon" href="./icon.png" />
-    <script type="module" crossorigin src="./index-CMRtYKvp.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-BoXgoQit.css">
+    <script type="module" crossorigin src="./index-CdSyMV8b.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-d8SWJpo-.css">
   </head>
   <body>
     <video id="camera" playsinline muted autoplay aria-hidden="true"></video>
@@ -48,11 +48,20 @@
     </div>
 
     <section id="controls" hidden aria-label="Sky controls">
-      <p id="guide" role="status"></p>
+      <div id="info" role="status">
+        <h2 id="info-title"></h2>
+        <p id="guide"></p>
+      </div>
       <div class="row" id="explore-row">
         <label class="find">Find <select id="target"></select></label>
         <button id="align">Line up</button>
-        <button id="more">Readings</button>
+        <button id="later">Time</button>
+        <button id="more">More</button>
+      </div>
+      <div class="row" id="time-row" hidden>
+        <label class="slider" for="time">Slide to see the sky later <output id="time-value"></output></label>
+        <input id="time" type="range" min="0" max="1440" step="5" value="0" />
+        <button id="time-done" class="primary">Back to now</button>
       </div>
       <div class="row" id="align-row" hidden>
         <button id="align-cancel">Cancel</button>
@@ -61,7 +70,14 @@
     </section>
 
     <dialog id="readings" aria-labelledby="readings-title">
-      <h2 id="readings-title">Readings</h2>
+      <h2 id="readings-title">More</h2>
+      <fieldset>
+        <legend>Show</legend>
+        <label><input type="checkbox" id="layer-figures" /> Constellations</label>
+        <label><input type="checkbox" id="layer-deepSky" /> Nebulae, clusters and galaxies</label>
+        <label><input type="checkbox" id="layer-asteroids" /> Asteroids</label>
+      </fieldset>
+      <h3>Readings</h3>
       <dl id="reading-list"></dl>
       <label class="slider">Camera width <output id="fov-value"></output>
         <input id="fov" type="range" min="45" max="85" step="0.5" />
