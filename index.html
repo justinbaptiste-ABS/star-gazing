@@ -12,8 +12,8 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.png" />
     <link rel="apple-touch-icon" href="./icon.png" />
-    <script type="module" crossorigin src="./index-CvEWyyat.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-d8SWJpo-.css">
+    <script type="module" crossorigin src="./index-C6jh_yeK.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-CrVrLFdo.css">
   </head>
   <body>
     <video id="camera" playsinline muted autoplay aria-hidden="true"></video>
@@ -52,6 +52,7 @@
         <h2 id="info-title"></h2>
         <p id="guide"></p>
       </div>
+      <button id="read" class="primary" hidden>Read about it</button>
       <div class="row" id="explore-row">
         <label class="find">Find <select id="target"></select></label>
         <button id="align">Line up</button>
@@ -89,6 +90,22 @@
         <button id="close" class="primary">Close</button>
       </div>
       <p><a href="./licences.txt">Data and software credits</a></p>
+    </dialog>
+
+    <dialog id="card" aria-labelledby="card-title" closedby="any">
+      <header>
+        <h1 id="card-title"></h1>
+        <button id="card-close" autofocus>Close</button>
+      </header>
+      <figure id="card-figure">
+        <img id="card-photo" alt="" decoding="async" />
+        <figcaption><span id="card-caption"></span> <a id="card-credit" target="_blank" rel="noreferrer"></a></figcaption>
+      </figure>
+      <button id="card-listen">Read to me</button>
+      <div id="card-summary"></div>
+      <dl id="card-facts"></dl>
+      <details id="card-deeper"><summary>Go deeper</summary><div></div></details>
+      <details id="card-story"><summary>Story and history</summary><div></div></details>
     </dialog>
 
   </body>
