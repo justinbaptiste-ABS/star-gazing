@@ -2,6 +2,8 @@ Photos on the reading cards: from Wikimedia Commons. Each photo's maker and lice
 with a link to the original. They have been made smaller, and a few have been cropped. Photos under a
 CC BY-SA licence are shared here under the same licence.
 
+Towns in the location list: from the tz database (IANA), which is in the public domain.
+
 Star names: IAU Catalog of Star Names, International Astronomical Union Working Group on
 Star Names (Creative Commons Attribution). "Alpha Centauri" is used in place of the official
 "Rigil Kentaurus".

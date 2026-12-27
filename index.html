@@ -12,8 +12,8 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.png" />
     <link rel="apple-touch-icon" href="./icon.png" />
-    <script type="module" crossorigin src="./index-xyhPCluS.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-CrVrLFdo.css">
+    <script type="module" crossorigin src="./index-Bjmx2JdZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-umZAqL2F.css">
   </head>
   <body>
     <video id="camera" playsinline muted autoplay aria-hidden="true"></video>
@@ -35,11 +35,26 @@
 
     <form id="place" hidden>
       <h2>Where are you?</h2>
-      <p id="place-why">Your location isn't available, so type it in. A nearby town is close enough.</p>
-      <label>Latitude <input id="lat" inputmode="text" autocomplete="off" required placeholder="51.48" /></label>
-      <label>Longitude <input id="lon" inputmode="text" autocomplete="off" required placeholder="-0.13" /></label>
-      <p id="place-error" role="alert"></p>
-      <button class="primary">Use this place</button>
+      <p>Your browser isn't sharing your location, so pick the nearest town.</p>
+      <label>Nearest town <select id="town"></select></label>
+      <button class="primary" id="use-town">Use this town</button>
+      <details>
+        <summary>Type an exact location</summary>
+        <div>
+          <label>Latitude <input id="lat" inputmode="text" autocomplete="off" placeholder="For example 51.48" /></label>
+          <label>Longitude <input id="lon" inputmode="text" autocomplete="off" placeholder="For example -0.13" /></label>
+          <p id="place-error" role="alert"></p>
+          <button type="button" id="use-exact">Use these numbers</button>
+        </div>
+      </details>
+      <details>
+        <summary>Turn location on instead</summary>
+        <div>
+          <p>This also lets an iPhone or iPad use its compass, so the sky lines up by itself.</p>
+          <p>Open Settings, then Privacy &amp; Security, then Location Services. Turn it on, and set Safari Websites to While Using the App.</p>
+          <p>Then close Safari completely, open this page again and tap Allow.</p>
+        </div>
+      </details>
     </form>
 
     <div id="sun-stop" role="alert" hidden>
