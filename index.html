@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Star Gazing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Point your phone or tablet at the sky and see what is there." />
+    <meta name="theme-color" content="#0b1026" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Star Gazing" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.png" />
+    <link rel="apple-touch-icon" href="./icon.png" />
+    <script type="module" crossorigin src="./index-CMRtYKvp.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-BoXgoQit.css">
+  </head>
+  <body>
+    <video id="camera" playsinline muted autoplay aria-hidden="true"></video>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <main id="start">
+      <h1>Star Gazing</h1>
+      <p>Point this at the sky to see which stars and planets you're looking at.</p>
+      <h2>It will ask to use</h2>
+      <dl>
+        <dt>Motion</dt><dd>to follow where you point</dd>
+        <dt>Location</dt><dd>because the sky depends on where you are</dd>
+        <dt>Camera</dt><dd>to show the sky behind the names</dd>
+      </dl>
+      <p>Nothing is recorded, and nothing leaves this device.</p>
+      <p class="caution"><strong>Never look at the Sun,</strong> or point the camera at it.</p>
+      <button id="begin" class="primary">Start looking</button>
+    </main>
+
+    <form id="place" hidden>
+      <h2>Where are you?</h2>
+      <p id="place-why">Your location isn't available, so type it in. A nearby town is close enough.</p>
+      <label>Latitude <input id="lat" inputmode="text" autocomplete="off" required placeholder="51.48" /></label>
+      <label>Longitude <input id="lon" inputmode="text" autocomplete="off" required placeholder="-0.13" /></label>
+      <p id="place-error" role="alert"></p>
+      <button class="primary">Use this place</button>
+    </form>
+
+    <div id="sun-stop" role="alert" hidden>
+      <p><strong>Turn away from the Sun</strong></p>
+      <p>Looking at it can damage your eyes.</p>
+    </div>
+
+    <section id="controls" hidden aria-label="Sky controls">
+      <p id="guide" role="status"></p>
+      <div class="row" id="explore-row">
+        <label class="find">Find <select id="target"></select></label>
+        <button id="align">Line up</button>
+        <button id="more">Readings</button>
+      </div>
+      <div class="row" id="align-row" hidden>
+        <button id="align-cancel">Cancel</button>
+        <button id="align-done" class="primary">It's lined up</button>
+      </div>
+    </section>
+
+    <dialog id="readings" aria-labelledby="readings-title">
+      <h2 id="readings-title">Readings</h2>
+      <dl id="reading-list"></dl>
+      <label class="slider">Camera width <output id="fov-value"></output>
+        <input id="fov" type="range" min="45" max="85" step="0.5" />
+      </label>
+      <p>If names spread too wide or bunch together as you turn, adjust this.</p>
+      <div class="row">
+        <button id="reset">Forget line-up</button>
+        <button id="copy">Copy results</button>
+        <button id="close" class="primary">Close</button>
+      </div>
+      <p><a href="./licences.txt">Data and software credits</a></p>
+    </dialog>
+
+  </body>
+</html>
