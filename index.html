@@ -12,12 +12,17 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.png" />
     <link rel="apple-touch-icon" href="./icon.png" />
-    <script type="module" crossorigin src="./index-Bjmx2JdZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-umZAqL2F.css">
+    <script>
+      // Before anything is drawn, so night mode never flashes white.
+      try { if (localStorage.getItem("red") === "on") document.documentElement.classList.add("red"); } catch {}
+    </script>
+    <script type="module" crossorigin src="./index-Ds0fjwf9.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-CRwGnmam.css">
   </head>
   <body>
     <video id="camera" playsinline muted autoplay aria-hidden="true"></video>
     <canvas id="sky" aria-hidden="true"></canvas>
+    <div id="red-light" aria-hidden="true"></div>
 
     <main id="start">
       <h1>Star Gazing</h1>
@@ -28,7 +33,7 @@
         <dt>Location</dt><dd>because the sky depends on where you are</dd>
         <dt>Camera</dt><dd>to show the sky behind the names</dd>
       </dl>
-      <p>Nothing is recorded, and nothing leaves this device.</p>
+      <p>No pictures are taken, and nothing leaves this device.</p>
       <p class="caution"><strong>Never look at the Sun,</strong> or point the camera at it.</p>
       <button id="begin" class="primary">Start looking</button>
     </main>
@@ -71,6 +76,7 @@
       <div class="row" id="explore-row">
         <label class="find">Find <select id="target"></select></label>
         <button id="align">Line up</button>
+        <button id="tonight">Tonight</button>
         <button id="later">Time</button>
         <button id="more">More</button>
       </div>
@@ -87,6 +93,11 @@
 
     <dialog id="readings" aria-labelledby="readings-title">
       <h2 id="readings-title">More</h2>
+      <fieldset>
+        <legend>Night vision</legend>
+        <label><input type="checkbox" id="red" aria-describedby="red-why" /> Red light</label>
+        <p id="red-why">Your eyes take about 20 minutes to get used to the dark. Red light upsets them least. Turn the screen brightness down too.</p>
+      </fieldset>
       <fieldset>
         <legend>Show</legend>
         <label><input type="checkbox" id="layer-figures" /> Constellations</label>
@@ -107,16 +118,35 @@
       <p><a href="./licences.txt">Data and software credits</a></p>
     </dialog>
 
+    <dialog id="plan" aria-labelledby="plan-title" closedby="any">
+      <header>
+        <h1 id="plan-title">Your night sky</h1>
+        <button id="plan-close" autofocus>Close</button>
+      </header>
+      <div role="tablist" aria-labelledby="plan-title">
+        <button type="button" role="tab" id="tab-tonight" data-panel="tonight" aria-selected="true">Tonight</button>
+        <button type="button" role="tab" id="tab-challenges" data-panel="challenges" aria-selected="false" tabindex="-1">Challenges</button>
+        <button type="button" role="tab" id="tab-log" data-panel="log" aria-selected="false" tabindex="-1">My log</button>
+      </div>
+      <div role="tabpanel" id="panel-tonight" aria-labelledby="tab-tonight" tabindex="-1"></div>
+      <div role="tabpanel" id="panel-challenges" aria-labelledby="tab-challenges" tabindex="-1" hidden></div>
+      <div role="tabpanel" id="panel-log" aria-labelledby="tab-log" tabindex="-1" hidden></div>
+    </dialog>
+
     <dialog id="card" aria-labelledby="card-title" closedby="any">
       <header>
         <h1 id="card-title"></h1>
         <button id="card-close" autofocus>Close</button>
       </header>
       <figure id="card-figure">
-        <img id="card-photo" alt="" decoding="async" />
+        <div class="photo"><img id="card-photo" alt="" decoding="async" /></div>
         <figcaption><span id="card-caption"></span> <a id="card-credit" target="_blank" rel="noreferrer"></a></figcaption>
       </figure>
-      <button id="card-listen">Read to me</button>
+      <div class="row">
+        <button id="card-listen">Read to me</button>
+        <button id="card-saw" class="primary">I saw it</button>
+      </div>
+      <p id="card-saw-status" role="status"></p>
       <div id="card-summary"></div>
       <dl id="card-facts"></dl>
       <details id="card-deeper"><summary>Go deeper</summary><div></div></details>
